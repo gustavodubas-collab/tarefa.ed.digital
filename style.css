@@ -1,25 +1,44 @@
- .tema-escuro {
-    --cor-fundo: black;
-    --cor-texto: white;
-    --cor-principal: rgb(0, 174, 255);
-    --cor-superficie: black;
-    --cor-card: black;
-    
- }
- 
- 
- 
- 
+/* Cores padrão (Modo Claro) */
+:root {
+    --cor-fundo: #34DAA0;
+    --cor-texto: #0A3A1C;
+    --cor-titulo-h2: #1d5209;
+    --cor-principal: #2cb19f;
+    --cor-principal-hover: #218c7d;
+    --cor-superficie: #ffffff;
+    --cor-card: #2cb19f;
+    --cor-borda-card: #1d5209;
+    --cor-legenda: #555555;
+    --cor-footer-fundo: #0A3A1C;
+    --cor-footer-texto: #e9f0eb;
+}
+
+/* Cores substituídas no Modo Escuro */
+.tema-escuro {
+    --cor-fundo: #121212;
+    --cor-texto: #f0f0f0;
+    --cor-titulo-h2: #34DAA0;
+    --cor-principal: #0077b6;
+    --cor-principal-hover: #00aeff;
+    --cor-superficie: #1e1e1e;
+    --cor-card: #262626;
+    --cor-borda-card: #00aeff;
+    --cor-legenda: #bbbbbb;
+    --cor-footer-fundo: #0a0a0a;
+    --cor-footer-texto: #cccccc;
+}
+
 body {
-    background-color: #34DAA0;
-    color: #0A3A1C;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
     font-family: Arial, sans-serif;
     margin: 0;
+    transition: background-color 0.3s, color 0.3s;
 }
 
 header {
-    background-color: #34DAA0;
-    color: #0A3A1C;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
     text-align: center;
     padding: 30px;
 }
@@ -29,7 +48,7 @@ h1 {
 }
 
 h2 {
-    color: #1d5209;
+    color: var(--cor-titulo-h2);
 }
 
 p {
@@ -44,30 +63,29 @@ nav {
 nav a {
     color: white;
     text-decoration: none;
-    background-color: #2cb19f;
+    background-color: var(--cor-principal);
     padding: 10px 15px;
     border-radius: 8px;
     margin: 5px;
     display: inline-block;
-
+    transition: background-color 0.2s;
 }
 
 nav a:hover {
-    background-color: #2cb19f
+    background-color: var(--cor-principal-hover);
 }
 
 main {
     width: 80%;
     margin: auto;
-
 }
 
 section {
-    background-color: white;
-    margin: 20px;
+    background-color: var(--cor-superficie);
+    margin: 20px 0;
     padding: 20px;
     border-radius: 12px;
-
+    transition: background-color 0.3s;
 }
 
 img {
@@ -81,15 +99,20 @@ img {
 figcaption {
     text-align: center;
     font-size: 14px;
-    color: #555555;
+    color: var(--cor-legenda);
     margin-top: 8px;
 }
 
+figcaption a {
+    color: var(--cor-principal-hover);
+}
+
 .card {
-    background-color: #2cb19f;
+    background-color: var(--cor-card);
+    color: var(--cor-texto);
     padding: 15px;
     margin: 15px 0;
-    border-left: 6px solid #2cb19f;
+    border-left: 6px solid var(--cor-borda-card);
     border-radius: 10px;
 }
 
@@ -98,16 +121,26 @@ figcaption {
 }
 
 footer {
-    background-color: #f3eeee;
-    color: rgb(233, 240, 235);
+    background-color: var(--cor-footer-fundo);
+    color: var(--cor-footer-texto);
     text-align: center;
     padding: 20px;
     margin-top: 30px;
 }
 
 button {
-    background-color: #000000;
+    background-color: var(--cor-principal);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
 
+button:hover {
+    background-color: var(--cor-principal-hover);
 }
 
 .btn-tema {
@@ -116,6 +149,8 @@ button {
     bottom: 20px;
     width: 50px;
     height: 50px;
+    padding: 0;
     border-radius: 50%;
     font-size: 22px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
